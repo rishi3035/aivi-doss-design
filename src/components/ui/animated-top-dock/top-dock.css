@@ -1,4 +1,4 @@
-/* Animated Top Dock Luxury Command Bar Styling */
+/* Animated Top Dock Modern Command Bar Styling */
 
 .animated-top-dock-component {
   position: relative;
@@ -10,8 +10,21 @@
   width: 100%;
   max-width: 1280px;
   margin: 0 auto;
-  padding: 10px 16px;
+  padding: 12px 16px;
   position: relative;
+}
+
+.atd-modern__aurora {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 60px;
+  background: radial-gradient(ellipse at top, rgba(38, 64, 217, 0.35), rgba(102, 51, 230, 0.15), transparent 70%);
+  filter: blur(28px);
+  pointer-events: none;
+  z-index: 0;
 }
 
 .atd-modern__bar {
@@ -20,43 +33,51 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 5px 12px;
-  height: 48px;
-  background: rgba(10, 10, 12, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  padding: 6px 14px;
+  background: rgba(10, 10, 16, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-radius: 9999px;
-  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
-  transition: all 0.3s ease;
-}
-
-.light .atd-modern__bar {
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.08), inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
+  box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.5), inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  transition: border-color 0.3s ease;
 }
 
 .atd-modern__bar:hover {
-  border-color: rgba(255, 255, 255, 0.3);
-}
-
-.light .atd-modern__bar:hover {
-  border-color: rgba(0, 0, 0, 0.25);
+  border-color: rgba(38, 64, 217, 0.3);
 }
 
 .atd-modern__brand {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 10px;
   text-decoration: none;
+  color: #ededed;
   flex-shrink: 0;
+}
+
+.atd-modern__mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #2640d9 0%, #6633e6 100%);
+  box-shadow: 0 0 12px rgba(38, 64, 217, 0.4);
+}
+
+.atd-modern__word {
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #ffffff;
 }
 
 .atd-modern__dock {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 4px;
   padding: 2px;
   border-radius: 9999px;
 }
@@ -65,87 +86,63 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 11px;
+  padding: 6px 12px;
   border-radius: 9999px;
-  font-size: 11px;
-  font-family: var(--font-mono), monospace;
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-size: 12px;
+  font-weight: 400;
   color: #a3a3a3;
   background: transparent;
   border: 1px solid transparent;
   cursor: pointer;
   transform-origin: center top;
   will-change: transform;
-  transition: all 0.2s ease;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
   user-select: none;
   white-space: nowrap;
-}
-
-.light .atd-modern__item {
-  color: #64748b;
 }
 
 .atd-modern__item:hover,
 .atd-modern__item[data-dock-active="true"] {
   color: #ffffff;
-  background: rgba(255, 255, 255, 0.08);
-  border-color: rgba(255, 255, 255, 0.15);
-}
-
-.light .atd-modern__item:hover,
-.light .atd-modern__item[data-dock-active="true"] {
-  color: #000000;
-  background: rgba(0, 0, 0, 0.05);
-  border-color: rgba(0, 0, 0, 0.1);
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
 .atd-modern__item[aria-pressed="true"] {
-  color: #000000;
-  background: #ffffff;
-  border-color: #ffffff;
-  box-shadow: 0 0 12px rgba(255, 255, 255, 0.3);
-}
-
-.light .atd-modern__item[aria-pressed="true"] {
   color: #ffffff;
-  background: #000000;
-  border-color: #000000;
-  box-shadow: 0 0 12px rgba(0, 0, 0, 0.2);
+  background: rgba(38, 64, 217, 0.2);
+  border-color: rgba(38, 64, 217, 0.4);
+  box-shadow: 0 0 10px rgba(38, 64, 217, 0.25);
 }
 
 .atd-modern__icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
 }
 
 .atd-modern__icon svg {
-  width: 12px;
-  height: 12px;
+  width: 14px;
+  height: 14px;
   stroke: currentColor;
-  stroke-width: 1.5;
+  stroke-width: 1.35;
   fill: none;
 }
 
 .atd-modern__actions {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   flex-shrink: 0;
 }
 
 .atd-modern__ghost {
-  padding: 5px 10px;
+  padding: 6px 12px;
   border-radius: 9999px;
-  font-size: 11px;
-  font-family: var(--font-mono), monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  font-weight: 500;
+  font-size: 12px;
+  font-weight: 400;
   color: #a3a3a3;
   background: transparent;
   border: none;
@@ -153,57 +150,36 @@
   transition: color 0.2s ease;
 }
 
-.light .atd-modern__ghost {
-  color: #64748b;
-}
-
 .atd-modern__ghost:hover {
   color: #ffffff;
-}
-
-.light .atd-modern__ghost:hover {
-  color: #000000;
 }
 
 .atd-modern__cta {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 13px;
+  gap: 6px;
+  padding: 6px 14px;
   border-radius: 9999px;
-  font-size: 11px;
-  font-family: var(--font-mono), monospace;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  font-weight: 700;
-  color: #000000;
-  background: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.light .atd-modern__cta {
+  font-size: 12px;
+  font-weight: 500;
   color: #ffffff;
-  background: #000000;
-  border: 1px solid rgba(0, 0, 0, 0.3);
-  box-shadow: 0 0 15px rgba(0, 0, 0, 0.15);
+  background: linear-gradient(135deg, #2640d9 0%, #6633e6 100%);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 14px rgba(38, 64, 217, 0.45);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
 }
 
 .atd-modern__cta:hover {
-  transform: scale(1.03);
-  box-shadow: 0 0 20px rgba(255, 255, 255, 0.35);
-}
-
-.light .atd-modern__cta:hover {
-  box-shadow: 0 0 20px rgba(0, 0, 0, 0.25);
+  transform: scale(1.02);
+  box-shadow: 0 0 18px rgba(38, 64, 217, 0.65);
+  filter: brightness(1.08);
 }
 
 .atd-modern__cta svg {
-  width: 11px;
-  height: 11px;
+  width: 13px;
+  height: 13px;
   stroke: currentColor;
-  stroke-width: 2;
+  stroke-width: 1.5;
   fill: none;
 }

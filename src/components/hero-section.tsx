@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTheme } from "./theme-provider";
 
@@ -17,7 +17,7 @@ export function HeroSection({ onOpenAudit }: HeroSectionProps) {
   return (
     <section
       className={cn(
-        "relative min-h-[92vh] flex flex-col justify-center bg-doss-grid overflow-hidden pt-36 sm:pt-40 lg:pt-44 pb-24 lg:pb-32 transition-colors duration-300",
+        "relative min-h-[92vh] flex flex-col justify-center bg-doss-grid overflow-hidden pt-36 sm:pt-44 pb-28 transition-colors duration-300",
         isLight ? "bg-[#ffffff] text-[#0f172a]" : "bg-[#000000] text-white"
       )}
     >
@@ -102,8 +102,8 @@ export function HeroSection({ onOpenAudit }: HeroSectionProps) {
           </div>
 
           {/* Right Column: Luxury 3D Isometric Stack in Pure Monochrome with Wireframe Globe */}
-          <div className="lg:col-span-6 flex items-center justify-center relative min-h-[500px] mt-8 lg:mt-0">
-            <div className="relative w-full max-w-[500px] aspect-square flex items-center justify-center pt-8">
+          <div className="lg:col-span-6 flex items-center justify-center relative min-h-[480px]">
+            <div className="relative w-full max-w-[500px] aspect-square flex items-center justify-center">
               {/* Center Coordinate Axis Lines */}
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-20">
                 <div className={cn("w-full h-px", isLight ? "bg-black/30" : "bg-white/40")} />
@@ -130,7 +130,7 @@ export function HeroSection({ onOpenAudit }: HeroSectionProps) {
               {/* Floating Wireframe Globe Top */}
               <motion.div
                 animate={{
-                  y: [-5, 5, -5],
+                  y: [-6, 6, -6],
                   rotate: [0, 360],
                 }}
                 transition={{
@@ -138,7 +138,7 @@ export function HeroSection({ onOpenAudit }: HeroSectionProps) {
                   rotate: { duration: 25, repeat: Infinity, ease: "linear" },
                 }}
                 className={cn(
-                  "absolute top-2 z-30 w-26 h-26 rounded-full border backdrop-blur-md flex items-center justify-center shadow-lg",
+                  "absolute -top-6 z-30 w-28 h-28 rounded-full border backdrop-blur-md flex items-center justify-center shadow-lg",
                   isLight
                     ? "border-slate-800 bg-white/90 shadow-slate-300"
                     : "border-white/80 bg-[#0a0a0a]/90 shadow-[0_0_25px_rgba(255,255,255,0.2)]"
@@ -156,13 +156,13 @@ export function HeroSection({ onOpenAudit }: HeroSectionProps) {
               {/* Center Line Connecting Globe to Stack */}
               <div
                 className={cn(
-                  "absolute top-26 w-px h-14 z-20",
+                  "absolute top-20 w-px h-16 z-20",
                   isLight ? "bg-gradient-to-b from-black to-black/20" : "bg-gradient-to-b from-white to-white/20"
                 )}
               />
 
               {/* 3D Isometric Stack in Pure Monochrome */}
-              <div className="relative z-10 w-[320px] h-[280px] flex flex-col items-center justify-center perspective-[1000px] mt-16">
+              <div className="relative z-10 w-[320px] h-[280px] flex flex-col items-center justify-center perspective-[1000px]">
                 {/* Layer 1: Top Platform (IDP) */}
                 <motion.div
                   whileHover={{ y: -4 }}
@@ -232,7 +232,7 @@ export function HeroSection({ onOpenAudit }: HeroSectionProps) {
                   ease: "easeInOut",
                 }}
                 className={cn(
-                  "absolute bottom-4 right-6 w-16 h-16 border-2 rounded-md p-2.5 flex flex-col justify-between shadow-xl",
+                  "absolute bottom-6 right-8 w-16 h-16 border-2 rounded-md p-2.5 flex flex-col justify-between shadow-xl",
                   isLight
                     ? "bg-white border-black text-black shadow-slate-300"
                     : "bg-[#0a0a0a] border-white/80 text-white shadow-[0_0_20px_rgba(255,255,255,0.2)]"
