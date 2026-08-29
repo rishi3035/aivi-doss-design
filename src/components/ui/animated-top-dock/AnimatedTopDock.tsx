@@ -74,32 +74,32 @@ export function AnimatedTopDock({
     <div className={`animated-top-dock-component atd-modern ${className}`}>
       {/* Main Command Bar */}
       <header className="atd-modern__bar">
-        {/* Brand Wordmark with Smaller Sleek Logo */}
+        {/* Brand Wordmark with Micro-Proportioned Logo */}
         <a
           href="/"
-          className="atd-modern__brand group"
+          className="atd-modern__brand group pl-1 pr-2 flex items-center"
           onClick={(e) => {
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: "smooth" });
           }}
         >
-          <div className="relative h-6 w-24 flex items-center">
+          <div className="relative h-[18px] w-[74px] flex items-center justify-center">
             {isLight ? (
               <Image
                 src="/logos/01_AIVI_Logo_Horizontal_Light_transparent.png"
                 alt="AIVI"
-                width={95}
-                height={24}
-                className="object-contain"
+                width={74}
+                height={18}
+                className="object-contain max-h-[18px] w-auto transition-transform group-hover:scale-105"
                 priority
               />
             ) : (
               <Image
                 src="/logos/04_AIVI_Logo_Horizontal_DarkBG_transparent.png"
                 alt="AIVI"
-                width={95}
-                height={24}
-                className="object-contain"
+                width={74}
+                height={18}
+                className="object-contain max-h-[18px] w-auto transition-transform group-hover:scale-105"
                 priority
               />
             )}
