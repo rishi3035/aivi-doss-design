@@ -1,9 +1,8 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
-import Image from "next/image";
-import { ArrowRight, Menu, X, Sun, Moon } from "lucide-react";
+import { AnimatedTopDock, DockItem } from "./ui/animated-top-dock/AnimatedTopDock";
+import { Menu, X, Sun, Moon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTheme } from "./theme-provider";
 
@@ -16,189 +15,147 @@ export function Navbar({ onOpenAudit }: NavbarProps) {
   const { theme, toggleTheme } = useTheme();
   const isLight = theme === "light";
 
+  const NAV_ITEMS: readonly DockItem[] = [
+    {
+      id: "matrix",
+      label: "Platform",
+      href: "#matrix",
+      icon: (
+        <svg viewBox="0 0 16 16">
+          <rect x="2" y="2" width="5" height="5" rx="1" />
+          <rect x="9" y="2" width="5" height="5" rx="1" />
+          <rect x="2" y="9" width="5" height="5" rx="1" />
+          <rect x="9" y="9" width="5" height="5" rx="1" />
+        </svg>
+      ),
+    },
+    {
+      id: "crawlers",
+      label: "Crawlers",
+      href: "#crawlers",
+      icon: (
+        <svg viewBox="0 0 16 16">
+          <path d="M8 1.9 14.1 5v6L8 14.1 1.9 11V5z" />
+          <path d="M1.9 5 8 8.1 14.1 5M8 8.1v6" />
+        </svg>
+      ),
+    },
+    {
+      id: "benchmarks",
+      label: "Benchmarks",
+      href: "#benchmarks",
+      icon: (
+        <svg viewBox="0 0 16 16">
+          <path d="M3.4 2.4h5.4l3.8 3.8v7.4H3.4z" />
+          <path d="M8.8 2.4v3.8h3.8M5.9 9h4.2M5.9 11.2h3" />
+        </svg>
+      ),
+    },
+    {
+      id: "pricing",
+      label: "Pricing",
+      href: "#pricing",
+      icon: (
+        <svg viewBox="0 0 16 16">
+          <path d="M8.6 2.2H13v4.4l-6.6 6.6a1.2 1.2 0 0 1-1.7 0L2.2 10.5a1.2 1.2 0 0 1 0-1.7z" />
+          <circle cx="10.6" cy="4.6" r=".9" />
+        </svg>
+      ),
+    },
+    {
+      id: "faq",
+      label: "FAQ",
+      href: "#faq",
+      icon: (
+        <svg viewBox="0 0 16 16">
+          <circle cx="8" cy="5.5" r="2" />
+          <path d="M8 9.5v2M8 13.5h.01" />
+        </svg>
+      ),
+    },
+  ];
+
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 w-full backdrop-blur-md border-b transition-colors duration-300",
-        isLight ? "bg-white/95 border-slate-200" : "bg-[#000000]/95 border-white/10"
-      )}
-    >
-      {/* Top Black & White Announcement Bar */}
-      <a
-        href="#recap"
-        className={cn(
-          "w-full py-2 px-4 text-xs font-medium flex items-center justify-center gap-1.5 transition-colors text-center tracking-wide border-b",
-          isLight
-            ? "bg-slate-100 hover:bg-slate-200 text-slate-900 border-slate-200"
-            : "bg-[#141414] hover:bg-[#1f1f1f] text-white border-white/10"
-        )}
-      >
-        <span className={isLight ? "text-slate-500" : "text-white/70"}>✦ Product Update:</span>
-        <span className="font-semibold">See the latest updates to AIVI in our H2 Autonomous Product Recap</span>
-        <ArrowRight className="w-3.5 h-3.5" />
-      </a>
+    <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+      {/* Top Fixed Animated Command Dock */}
+      <AnimatedTopDock
+        proximity={122}
+        spring={0.19}
+        damping={0.7}
+        widthGrowth={17}
+        heightGrowth={16}
+        drop={3.5}
+        items={NAV_ITEMS}
+        ctaText="Book Demo"
+        onCtaClick={() => onOpenAudit()}
+      />
 
-      {/* Main Navigation Bar */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
-        {/* Brand Logo with Official AIVI Logo Image */}
-        <Link href="/" className="flex items-center gap-3 group">
-          <div className="relative h-8 w-32 flex items-center">
-            {isLight ? (
-              <Image
-                src="/logos/01_AIVI_Logo_Horizontal_Light_transparent.png"
-                alt="AIVI Logo"
-                width={130}
-                height={32}
-                className="object-contain"
-                priority
-              />
-            ) : (
-              <Image
-                src="/logos/04_AIVI_Logo_Horizontal_DarkBG_transparent.png"
-                alt="AIVI Logo"
-                width={130}
-                height={32}
-                className="object-contain"
-                priority
-              />
-            )}
-          </div>
-        </Link>
-
-        {/* Desktop Navigation Links */}
-        <nav
+      {/* Mobile Drawer Floating Trigger */}
+      <div className="md:hidden fixed top-3 right-4 z-50 flex items-center gap-2">
+        <button
+          onClick={toggleTheme}
+          aria-label="Toggle Theme"
           className={cn(
-            "hidden md:flex items-center gap-8 text-xs font-medium transition-colors",
-            isLight ? "text-slate-600" : "text-[#a3a3a3]"
+            "w-9 h-9 rounded-full border flex items-center justify-center backdrop-blur-md shadow-md cursor-pointer",
+            isLight
+              ? "bg-white border-slate-300 text-black"
+              : "bg-[#111116]/90 border-white/10 text-white"
           )}
         >
-          <a href="#matrix" className={isLight ? "hover:text-black" : "hover:text-white"}>
-            Products
-          </a>
-          <a href="#crawlers" className={isLight ? "hover:text-black" : "hover:text-white"}>
-            Solutions
-          </a>
-          <a href="#benchmarks" className={isLight ? "hover:text-black" : "hover:text-white"}>
-            Resources
-          </a>
-          <a href="#pricing" className={isLight ? "hover:text-black" : "hover:text-white"}>
-            Pricing
-          </a>
-        </nav>
+          {isLight ? <Moon className="w-3.5 h-3.5" /> : <Sun className="w-3.5 h-3.5" />}
+        </button>
 
-        {/* Right CTA Area + Theme Switcher */}
-        <div className="hidden sm:flex items-center gap-4">
-          {/* Black & White Theme Toggle Button */}
-          <button
-            onClick={toggleTheme}
-            aria-label="Toggle Black/White Theme"
-            className={cn(
-              "p-2 rounded-full border transition-all cursor-pointer flex items-center justify-center shadow-sm",
-              isLight
-                ? "bg-slate-100 hover:bg-slate-200 border-slate-300 text-black"
-                : "bg-[#141414] hover:bg-[#222222] border-white/20 text-white"
-            )}
-          >
-            {isLight ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
-          </button>
+        <button
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          className={cn(
+            "w-9 h-9 rounded-full border flex items-center justify-center backdrop-blur-md shadow-md cursor-pointer",
+            isLight
+              ? "bg-white border-slate-300 text-black"
+              : "bg-[#111116]/90 border-white/10 text-white"
+          )}
+          aria-label="Toggle mobile menu"
+        >
+          {mobileMenuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+        </button>
+      </div>
 
-          <a
-            href="#pricing"
-            className={cn(
-              "text-xs font-medium transition-colors",
-              isLight ? "text-slate-600 hover:text-black" : "text-[#a3a3a3] hover:text-white"
-            )}
-          >
-            Sign in
-          </a>
+      {/* Mobile Menu Drawer */}
+      {mobileMenuOpen && (
+        <div
+          className={cn(
+            "md:hidden fixed inset-x-4 top-16 p-6 rounded-3xl border backdrop-blur-2xl shadow-2xl z-50 space-y-4",
+            isLight ? "bg-white/95 border-slate-300 text-black" : "bg-[#0A0A12]/95 border-white/10 text-white"
+          )}
+        >
+          <div className="flex flex-col space-y-2">
+            {NAV_ITEMS.map((link) => (
+              <a
+                key={link.id}
+                href={link.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className={cn(
+                  "flex items-center gap-3 text-sm font-light py-2 border-b transition-colors",
+                  isLight ? "text-slate-700 hover:text-black border-slate-100" : "text-[#A3A3A3] hover:text-white border-white/5"
+                )}
+              >
+                <span className="w-4 h-4">{link.icon}</span>
+                <span>{link.label}</span>
+              </a>
+            ))}
+          </div>
+
           <button
-            onClick={onOpenAudit}
+            onClick={() => {
+              setMobileMenuOpen(false);
+              onOpenAudit();
+            }}
             className={cn(
-              "px-5 py-2 rounded-full text-xs font-semibold tracking-tight transition-all shadow-md hover:scale-105 cursor-pointer font-sans",
-              isLight
-                ? "bg-black text-white hover:bg-slate-800"
-                : "bg-white text-black hover:bg-[#e5e5e5]"
+              "w-full py-3 rounded-full text-xs font-mono font-bold uppercase tracking-wider shadow-lg cursor-pointer",
+              isLight ? "bg-black text-white" : "bg-white text-black"
             )}
           >
             Book a demo
           </button>
-        </div>
-
-        {/* Mobile Controls */}
-        <div className="md:hidden flex items-center gap-2">
-          <button
-            onClick={toggleTheme}
-            aria-label="Toggle Black/White Theme"
-            className={cn(
-              "p-2 rounded-full border transition-all cursor-pointer",
-              isLight
-                ? "bg-slate-100 border-slate-300 text-black"
-                : "bg-[#141414] border-white/20 text-white"
-            )}
-          >
-            {isLight ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
-          </button>
-
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className={isLight ? "p-2 text-slate-700" : "p-2 text-white/70 hover:text-white"}
-            aria-label="Toggle Menu"
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Drawer */}
-      {mobileMenuOpen && (
-        <div
-          className={cn(
-            "md:hidden border-b px-6 py-5 space-y-4",
-            isLight ? "bg-white border-slate-200" : "bg-[#0a0a0a] border-white/10"
-          )}
-        >
-          <a
-            href="#matrix"
-            onClick={() => setMobileMenuOpen(false)}
-            className={isLight ? "block text-sm text-slate-700" : "block text-sm text-slate-300"}
-          >
-            Products
-          </a>
-          <a
-            href="#crawlers"
-            onClick={() => setMobileMenuOpen(false)}
-            className={isLight ? "block text-sm text-slate-700" : "block text-sm text-slate-300"}
-          >
-            Solutions
-          </a>
-          <a
-            href="#benchmarks"
-            onClick={() => setMobileMenuOpen(false)}
-            className={isLight ? "block text-sm text-slate-700" : "block text-sm text-slate-300"}
-          >
-            Resources
-          </a>
-          <a
-            href="#pricing"
-            onClick={() => setMobileMenuOpen(false)}
-            className={isLight ? "block text-sm text-slate-700" : "block text-sm text-slate-300"}
-          >
-            Pricing
-          </a>
-          <div className="pt-3 border-t border-slate-200 dark:border-white/10 flex flex-col gap-3">
-            <button
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onOpenAudit();
-              }}
-              className={cn(
-                "w-full py-2.5 rounded-full font-semibold text-xs",
-                isLight ? "bg-black text-white" : "bg-white text-black"
-              )}
-            >
-              Book a demo
-            </button>
-          </div>
         </div>
       )}
     </header>
