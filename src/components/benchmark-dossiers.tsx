@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTheme } from "./theme-provider";
 
@@ -48,7 +48,7 @@ export function BenchmarkDossiers() {
     <section
       id="benchmarks"
       className={cn(
-        "py-24 border-b transition-colors duration-300",
+        "py-28 border-b transition-colors duration-300",
         isLight ? "bg-[#ffffff] text-[#0f172a] border-slate-200" : "bg-[#000000] text-white border-white/10"
       )}
     >
@@ -56,19 +56,19 @@ export function BenchmarkDossiers() {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div
             className={cn(
-              "inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono border mb-3.5",
+              "inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full text-xs font-mono tracking-wider uppercase border mb-4",
               isLight ? "bg-slate-100 text-slate-800 border-slate-300" : "bg-white/10 text-white border-white/20"
             )}
           >
-            <span>✦</span>
-            <span>Real-World Benchmark Matrix</span>
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>Benchmark Matrix</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight font-sans">
-            High-Intent Commercial Query Prioritization
+          <h2 className="text-4xl sm:text-5xl lg:text-[56px] font-serif font-normal tracking-tight leading-[1.1]">
+            Commercial Query Prioritization
           </h2>
           <p
             className={cn(
-              "text-sm sm:text-base mt-3 font-light leading-relaxed max-w-2xl mx-auto",
+              "text-base sm:text-lg mt-4 font-light leading-relaxed max-w-2xl mx-auto",
               isLight ? "text-slate-600" : "text-[#a3a3a3]"
             )}
           >
@@ -76,22 +76,22 @@ export function BenchmarkDossiers() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           {BENCHMARKS.map((bench, idx) => (
             <div
               key={idx}
               className={cn(
-                "p-7 rounded-2xl border transition-all flex flex-col justify-between shadow-xl group",
+                "p-8 sm:p-10 rounded-3xl border transition-all flex flex-col justify-between shadow-xl group",
                 isLight
                   ? "bg-slate-50 border-slate-200 hover:border-slate-400"
                   : "bg-[#0a0a0a] border-white/10 hover:border-white/40"
               )}
             >
               <div>
-                <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center justify-between mb-5">
                   <span
                     className={cn(
-                      "text-[10px] font-mono border px-2.5 py-0.5 rounded uppercase tracking-wider",
+                      "text-xs font-mono border px-3 py-1 rounded-full uppercase tracking-wider",
                       isLight
                         ? "bg-white text-slate-800 border-slate-300"
                         : "bg-white/10 text-white/80 border-white/15"
@@ -99,20 +99,22 @@ export function BenchmarkDossiers() {
                   >
                     {bench.category}
                   </span>
-                  <span className="text-xs font-mono font-bold">
+                  <span className="text-xs font-mono font-bold tracking-wider">
                     {bench.confidence} Match
                   </span>
                 </div>
 
-                <h4 className="text-base font-semibold font-sans">{bench.query}</h4>
+                <h4 className="text-xl sm:text-2xl font-serif font-normal leading-snug">
+                  {bench.query}
+                </h4>
 
                 <div
                   className={cn(
-                    "my-5 p-4 rounded-xl border space-y-2",
+                    "my-6 p-5 rounded-2xl border space-y-2.5",
                     isLight ? "bg-white border-slate-200" : "bg-[#000000] border-white/10"
                   )}
                 >
-                  <div className="flex items-center gap-2 text-xs font-mono">
+                  <div className="flex items-center gap-2.5 text-sm font-mono font-medium">
                     <CheckCircle2 className={cn("w-4 h-4 shrink-0", isLight ? "text-black" : "text-white")} />
                     <span>{bench.rank}</span>
                   </div>
@@ -124,7 +126,7 @@ export function BenchmarkDossiers() {
 
               <div
                 className={cn(
-                  "pt-4 border-t flex items-center justify-between text-xs font-mono",
+                  "pt-5 border-t flex items-center justify-between text-xs font-mono",
                   isLight ? "border-slate-200 text-slate-500" : "border-white/10 text-white/50"
                 )}
               >
@@ -134,7 +136,7 @@ export function BenchmarkDossiers() {
                     <span
                       key={i}
                       className={cn(
-                        "border px-2 py-0.5 rounded",
+                        "border px-2.5 py-1 rounded-lg text-xs font-medium",
                         isLight
                           ? "bg-slate-100 border-slate-200 text-slate-700"
                           : "bg-white/5 border-white/10 text-white/80"

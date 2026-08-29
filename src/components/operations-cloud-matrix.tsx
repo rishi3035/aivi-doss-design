@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, Sparkles } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTheme } from "./theme-provider";
 
@@ -50,7 +50,7 @@ export function OperationsCloudMatrix() {
     <section
       id="matrix"
       className={cn(
-        "py-24 border-b transition-colors duration-300",
+        "py-28 border-b transition-colors duration-300",
         isLight ? "bg-[#ffffff] text-[#0f172a] border-slate-200" : "bg-[#000000] text-white border-white/10"
       )}
     >
@@ -58,19 +58,19 @@ export function OperationsCloudMatrix() {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div
             className={cn(
-              "inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono border mb-3.5",
+              "inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full text-xs font-mono tracking-wider uppercase border mb-4",
               isLight ? "bg-slate-100 text-slate-800 border-slate-300" : "bg-white/10 text-white border-white/20"
             )}
           >
-            <span>✦</span>
+            <Sparkles className="w-3.5 h-3.5" />
             <span>Operations Cloud Platform</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight font-sans">
-            Deep Ingestion &amp; Prompt Engineering Modules
+          <h2 className="text-4xl sm:text-5xl lg:text-[56px] font-serif font-normal tracking-tight leading-[1.1]">
+            Deep Ingestion &amp; Prompt Engineering
           </h2>
           <p
             className={cn(
-              "text-sm sm:text-base mt-3 font-light leading-relaxed max-w-2xl mx-auto",
+              "text-base sm:text-lg mt-4 font-light leading-relaxed max-w-2xl mx-auto",
               isLight ? "text-slate-600" : "text-[#a3a3a3]"
             )}
           >
@@ -85,7 +85,7 @@ export function OperationsCloudMatrix() {
               key={idx}
               whileHover={{ y: -6 }}
               className={cn(
-                "p-8 rounded-2xl border transition-all duration-300 flex flex-col justify-between shadow-2xl group",
+                "p-8 sm:p-10 rounded-3xl border transition-all duration-300 flex flex-col justify-between shadow-2xl group",
                 isLight
                   ? "bg-slate-50 border-slate-200 hover:border-slate-400"
                   : "bg-[#0a0a0a] border-white/10 hover:border-white/40"
@@ -94,7 +94,7 @@ export function OperationsCloudMatrix() {
               <div>
                 <span
                   className={cn(
-                    "text-[10px] font-mono border px-2.5 py-0.5 rounded uppercase tracking-wider inline-block mb-4",
+                    "text-xs font-mono border px-3 py-1 rounded-full uppercase tracking-wider inline-block mb-6",
                     isLight
                       ? "bg-white text-slate-800 border-slate-300"
                       : "bg-white/10 text-white/80 border-white/15"
@@ -103,10 +103,10 @@ export function OperationsCloudMatrix() {
                   {mod.badge}
                 </span>
 
-                <h3 className="text-xl font-bold font-sans">{mod.title}</h3>
+                <h3 className="text-2xl font-serif font-normal">{mod.title}</h3>
                 <p
                   className={cn(
-                    "text-xs sm:text-sm mt-3 font-light leading-relaxed",
+                    "text-sm sm:text-base mt-4 font-light leading-relaxed",
                     isLight ? "text-slate-600" : "text-[#a3a3a3]"
                   )}
                 >
@@ -115,7 +115,7 @@ export function OperationsCloudMatrix() {
 
                 <div
                   className={cn(
-                    "space-y-2.5 my-6 pt-4 border-t",
+                    "space-y-3.5 my-8 pt-6 border-t",
                     isLight ? "border-slate-200" : "border-white/10"
                   )}
                 >
@@ -123,13 +123,13 @@ export function OperationsCloudMatrix() {
                     <div
                       key={i}
                       className={cn(
-                        "flex items-start gap-2 text-xs font-light",
+                        "flex items-start gap-3 text-sm font-light",
                         isLight ? "text-slate-700" : "text-white/90"
                       )}
                     >
                       <CheckCircle2
                         className={cn(
-                          "w-3.5 h-3.5 shrink-0 mt-0.5",
+                          "w-4 h-4 shrink-0 mt-0.5",
                           isLight ? "text-black" : "text-white"
                         )}
                       />
@@ -141,12 +141,12 @@ export function OperationsCloudMatrix() {
 
               <div
                 className={cn(
-                  "pt-4 border-t flex items-center justify-between text-xs font-mono",
+                  "pt-6 border-t flex items-center justify-between text-xs font-mono tracking-wider",
                   isLight ? "border-slate-200" : "border-white/10"
                 )}
               >
                 <span className={isLight ? "text-slate-500" : "text-white/50"}>Benchmark:</span>
-                <span className="font-bold">{mod.metric}</span>
+                <span className="font-bold text-sm">{mod.metric}</span>
               </div>
             </motion.div>
           ))}

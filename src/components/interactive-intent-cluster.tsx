@@ -118,7 +118,7 @@ export function InteractiveIntentCluster() {
   return (
     <section
       className={cn(
-        "py-24 border-b relative overflow-hidden transition-colors duration-300",
+        "py-28 border-b relative overflow-hidden transition-colors duration-300",
         isLight ? "bg-[#ffffff] text-[#0f172a] border-slate-200" : "bg-[#000000] text-white border-white/10"
       )}
     >
@@ -127,28 +127,28 @@ export function InteractiveIntentCluster() {
         <div className="text-center max-w-3xl mx-auto mb-16">
           <div
             className={cn(
-              "inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono border mb-3.5",
+              "inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full text-xs font-mono tracking-wider uppercase border mb-4",
               isLight ? "bg-slate-100 text-slate-800 border-slate-300" : "bg-white/10 text-white border-white/20"
             )}
           >
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Wope-Style Conversational Query Clustering</span>
+            <span>Conversational Query Clusters</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight font-sans">
+          <h2 className="text-4xl sm:text-5xl lg:text-[56px] font-serif font-normal tracking-tight leading-[1.1]">
             Autonomous Prompt Intent Clusters
           </h2>
           <p
             className={cn(
-              "text-sm sm:text-base mt-3 font-light leading-relaxed max-w-2xl mx-auto",
+              "text-base sm:text-lg mt-4 font-light leading-relaxed max-w-2xl mx-auto",
               isLight ? "text-slate-600" : "text-[#a3a3a3]"
             )}
           >
-            Group, track, and dominate thousands of multi-turn conversational searches that traditional keyword tools are completely blind to.
+            Group, track, and dominate thousands of multi-turn conversational searches that legacy keyword indexers miss entirely.
           </p>
         </div>
 
         {/* Cluster Tabs Navigation */}
-        <div className="flex flex-wrap items-center justify-center gap-3 mb-10">
+        <div className="flex flex-wrap items-center justify-center gap-3.5 mb-12">
           {CLUSTERS.map((cluster) => {
             const isActive = activeCluster === cluster.id;
             return (
@@ -156,7 +156,7 @@ export function InteractiveIntentCluster() {
                 key={cluster.id}
                 onClick={() => setActiveCluster(cluster.id)}
                 className={cn(
-                  "px-5 py-2.5 rounded-full text-xs font-mono transition-all flex items-center gap-2 cursor-pointer",
+                  "px-6 py-3 rounded-full text-xs font-mono uppercase tracking-wider transition-all flex items-center gap-2.5 cursor-pointer shadow-sm",
                   isActive
                     ? isLight
                       ? "bg-black text-white font-bold shadow-md"
@@ -169,7 +169,7 @@ export function InteractiveIntentCluster() {
                 <span>{cluster.category}</span>
                 <span
                   className={cn(
-                    "text-[10px] px-2 py-0.5 rounded-full font-mono",
+                    "text-[11px] px-2.5 py-0.5 rounded-full font-mono font-medium",
                     isActive
                       ? isLight
                         ? "bg-white text-black"
@@ -189,77 +189,77 @@ export function InteractiveIntentCluster() {
         {/* Active Cluster Interactive Dashboard Card */}
         <div
           className={cn(
-            "p-8 rounded-3xl border shadow-2xl transition-colors",
+            "p-8 sm:p-10 rounded-3xl border shadow-2xl transition-colors",
             isLight ? "bg-slate-50 border-slate-300" : "bg-[#0a0a0a] border-white/15"
           )}
         >
           {/* Top Meta Stats Row */}
           <div
             className={cn(
-              "grid grid-cols-1 sm:grid-cols-3 gap-4 pb-6 mb-6 border-b",
+              "grid grid-cols-1 sm:grid-cols-3 gap-5 pb-8 mb-8 border-b",
               isLight ? "border-slate-200" : "border-white/10"
             )}
           >
             <div
               className={cn(
-                "p-4 rounded-xl border",
+                "p-5 rounded-2xl border",
                 isLight ? "bg-white border-slate-200" : "bg-[#000000] border-white/10"
               )}
             >
               <span
                 className={cn(
-                  "text-[10px] font-mono uppercase block",
+                  "text-xs font-mono uppercase tracking-wider block",
                   isLight ? "text-slate-500" : "text-white/50"
                 )}
               >
                 AI Overview Trigger Rate
               </span>
-              <div className="text-2xl font-bold font-mono mt-1">{current.aiTriggerRate}</div>
+              <div className="text-3xl font-serif font-normal mt-2">{current.aiTriggerRate}</div>
             </div>
 
             <div
               className={cn(
-                "p-4 rounded-xl border",
+                "p-5 rounded-2xl border",
                 isLight ? "bg-white border-slate-200" : "bg-[#000000] border-white/10"
               )}
             >
               <span
                 className={cn(
-                  "text-[10px] font-mono uppercase block",
+                  "text-xs font-mono uppercase tracking-wider block",
                   isLight ? "text-slate-500" : "text-white/50"
                 )}
               >
                 Multi-Model Consensus Score
               </span>
-              <div className="text-2xl font-bold font-mono mt-1">{current.consensusScore}</div>
+              <div className="text-3xl font-serif font-normal mt-2">{current.consensusScore}</div>
             </div>
 
             <div
               className={cn(
-                "p-4 rounded-xl border flex items-center justify-between",
+                "p-5 rounded-2xl border flex items-center justify-between",
                 isLight ? "bg-white border-slate-200" : "bg-[#000000] border-white/10"
               )}
             >
               <div>
                 <span
                   className={cn(
-                    "text-[10px] font-mono uppercase block",
+                    "text-xs font-mono uppercase tracking-wider block",
                     isLight ? "text-slate-500" : "text-white/50"
                   )}
                 >
                   Category Status
                 </span>
-                <div className="text-2xl font-bold font-mono mt-1">{current.status}</div>
+                <div className="text-3xl font-serif font-normal mt-2">{current.status}</div>
               </div>
-              <span className={cn("w-3 h-3 rounded-full animate-pulse", isLight ? "bg-black" : "bg-white")} />
+              <span className={cn("w-3.5 h-3.5 rounded-full animate-pulse", isLight ? "bg-black" : "bg-white")} />
             </div>
           </div>
 
           {/* Prompts Telemetry Table */}
-          <div className="space-y-3">
+          <div className="space-y-4">
             <span
               className={cn(
-                "text-xs font-mono uppercase tracking-wider block mb-2",
+                "text-xs font-mono uppercase tracking-widest block mb-2",
                 isLight ? "text-slate-600" : "text-white/70"
               )}
             >
@@ -272,60 +272,60 @@ export function InteractiveIntentCluster() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.3 }}
-                className="space-y-3"
+                className="space-y-3.5"
               >
                 {current.prompts.map((p, idx) => (
                   <div
                     key={idx}
                     className={cn(
-                      "p-4 rounded-2xl border transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs",
+                      "p-5 rounded-2xl border transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-sm",
                       isLight
-                        ? "bg-white border-slate-200 hover:border-slate-400"
+                        ? "bg-white border-slate-200 hover:border-slate-400 shadow-sm"
                         : "bg-[#000000] border-white/10 hover:border-white/30"
                     )}
                   >
-                    <div className="flex items-start gap-3">
+                    <div className="flex items-start gap-4">
                       <div
                         className={cn(
-                          "p-2 rounded-lg mt-0.5",
+                          "p-2.5 rounded-xl mt-0.5",
                           isLight ? "bg-slate-100 text-black" : "bg-white/10 text-white"
                         )}
                       >
-                        <Bot className="w-4 h-4" />
+                        <Bot className="w-5 h-5" />
                       </div>
                       <div>
-                        <p className="text-sm font-sans font-medium">{p.query}</p>
+                        <p className="text-base font-sans font-medium">{p.query}</p>
                         <span
                           className={cn(
-                            "text-[11px] mt-0.5 block",
+                            "text-xs mt-1 block",
                             isLight ? "text-slate-500" : "text-white/50"
                           )}
                         >
-                          Target Engine: <strong>{p.targetModel}</strong>
+                          Target Engine: <strong className="font-semibold">{p.targetModel}</strong>
                         </span>
                       </div>
                     </div>
 
                     <div
                       className={cn(
-                        "flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-end border-t sm:border-t-0 pt-2 sm:pt-0",
+                        "flex items-center gap-5 w-full sm:w-auto justify-between sm:justify-end border-t sm:border-t-0 pt-3 sm:pt-0",
                         isLight ? "border-slate-200" : "border-white/10"
                       )}
                     >
                       <div className="text-right">
                         <span
                           className={cn(
-                            "text-[10px] uppercase block",
+                            "text-[10px] uppercase tracking-wider block",
                             isLight ? "text-slate-500" : "text-white/50"
                           )}
                         >
                           Citation Slot
                         </span>
-                        <span className="font-bold">{p.citationSlot}</span>
+                        <span className="font-bold text-sm">{p.citationSlot}</span>
                       </div>
                       <div
                         className={cn(
-                          "p-2 rounded-xl border font-bold",
+                          "p-2.5 rounded-xl border font-bold text-xs tracking-wider",
                           isLight ? "bg-slate-100 border-slate-300 text-black" : "bg-white/10 border-white/20 text-white"
                         )}
                       >
