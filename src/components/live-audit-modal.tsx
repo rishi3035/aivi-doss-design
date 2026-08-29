@@ -37,7 +37,7 @@ export function LiveAuditModal({ isOpen, onClose, initialDomain = "" }: LiveAudi
           particleCount: 80,
           spread: 70,
           origin: { y: 0.6 },
-          colors: ["#2563eb", "#3b82f6", "#ffffff"],
+          colors: ["#ffffff", "#e5e5e5", "#a3a3a3"],
         });
       } catch (e) {}
     }, 3600);
@@ -63,30 +63,30 @@ export function LiveAuditModal({ isOpen, onClose, initialDomain = "" }: LiveAudi
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md overflow-y-auto">
       <motion.div
         initial={{ opacity: 0, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 20 }}
-        className="relative w-full max-w-2xl p-6 sm:p-8 rounded-3xl bg-[#0a0d16] border border-[#2563eb]/50 shadow-2xl text-white my-8"
+        className="relative w-full max-w-2xl p-6 sm:p-8 rounded-3xl bg-[#0a0a0a] border border-white/20 shadow-2xl text-white my-8"
       >
         <button
           onClick={onClose}
           aria-label="Close modal"
-          className="absolute top-5 right-5 p-2 rounded-full bg-white/5 hover:bg-white/10 text-white transition-colors cursor-pointer"
+          className="absolute top-5 right-5 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
         >
           <X className="w-4 h-4" />
         </button>
 
         <div className="mb-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono bg-[#2563eb]/10 text-[#3b82f6] border border-[#2563eb]/30 mb-2.5">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono bg-white/10 text-white border border-white/20 mb-2.5">
             <Sparkles className="w-3.5 h-3.5" />
             <span>Autonomous Ingestion Scanner</span>
           </div>
           <h3 className="text-xl sm:text-2xl font-bold text-white font-sans">
             Run Free AI Search Audit for Your Domain
           </h3>
-          <p className="text-xs sm:text-sm text-[#94a3b8] mt-1 font-light leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#a3a3a3] mt-1 font-light leading-relaxed">
             Interrogate ChatGPT 4o, Perplexity Sonar, and Claude 3.7 to inspect your brand citation authority.
           </p>
         </div>
@@ -97,34 +97,34 @@ export function LiveAuditModal({ isOpen, onClose, initialDomain = "" }: LiveAudi
             value={domain}
             onChange={(e) => setDomain(e.target.value)}
             placeholder="Enter website domain (e.g. cred.club)..."
-            className="flex-1 px-4 py-3 rounded-full bg-[#050608] border border-white/10 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-[#2563eb] font-mono"
+            className="flex-1 px-4 py-3 rounded-full bg-[#000000] border border-white/20 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-white font-mono"
           />
           <button
             onClick={handleStartScan}
             disabled={isScanning}
-            className="px-6 py-3 rounded-full bg-white hover:bg-slate-200 text-black text-xs font-mono uppercase tracking-wider font-semibold disabled:opacity-50 transition-all cursor-pointer shadow-lg"
+            className="px-6 py-3 rounded-full bg-white hover:bg-[#e5e5e5] text-black text-xs font-mono uppercase tracking-wider font-bold disabled:opacity-50 transition-all cursor-pointer shadow-lg"
           >
             {isScanning ? "Scanning Models..." : "Run Free Audit"}
           </button>
         </div>
 
         {isScanning && (
-          <div className="my-6 p-5 rounded-2xl bg-[#050608] border border-white/[0.06] space-y-3 font-mono text-xs">
-            <div className="flex items-center justify-between text-slate-400 border-b border-white/[0.06] pb-2">
+          <div className="my-6 p-5 rounded-2xl bg-[#000000] border border-white/10 space-y-3 font-mono text-xs">
+            <div className="flex items-center justify-between text-slate-400 border-b border-white/10 pb-2">
               <span>Auditing: <strong className="text-white">{domain}</strong></span>
-              <span className="text-[#3b82f6] animate-pulse">Running Ingestion...</span>
+              <span className="text-white animate-pulse">Running Ingestion...</span>
             </div>
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-slate-300">
-                {scanStep >= 1 ? <CheckCircle2 className="w-3.5 h-3.5 text-[#3b82f6]" /> : <span className="w-3.5 h-3.5 rounded-full border border-slate-600 inline-block" />}
+                {scanStep >= 1 ? <CheckCircle2 className="w-3.5 h-3.5 text-white" /> : <span className="w-3.5 h-3.5 rounded-full border border-slate-600 inline-block" />}
                 <span>1. Interrogating OpenAI GPT-4o commercial prompt vectors...</span>
               </div>
               <div className="flex items-center gap-2 text-slate-300">
-                {scanStep >= 2 ? <CheckCircle2 className="w-3.5 h-3.5 text-[#3b82f6]" /> : <span className="w-3.5 h-3.5 rounded-full border border-slate-600 inline-block" />}
+                {scanStep >= 2 ? <CheckCircle2 className="w-3.5 h-3.5 text-white" /> : <span className="w-3.5 h-3.5 rounded-full border border-slate-600 inline-block" />}
                 <span>2. Verifying Perplexity Sonar multi-source citations...</span>
               </div>
               <div className="flex items-center gap-2 text-slate-300">
-                {scanStep >= 3 ? <CheckCircle2 className="w-3.5 h-3.5 text-[#3b82f6]" /> : <span className="w-3.5 h-3.5 rounded-full border border-slate-600 inline-block" />}
+                {scanStep >= 3 ? <CheckCircle2 className="w-3.5 h-3.5 text-white" /> : <span className="w-3.5 h-3.5 rounded-full border border-slate-600 inline-block" />}
                 <span>3. Synthesizing /llms.txt manifest directives &amp; BVI score...</span>
               </div>
             </div>
@@ -132,47 +132,47 @@ export function LiveAuditModal({ isOpen, onClose, initialDomain = "" }: LiveAudi
         )}
 
         {reportReady && (
-          <div className="my-6 p-5 rounded-2xl bg-[#050608] border border-[#2563eb]/40 space-y-4">
-            <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
+          <div className="my-6 p-5 rounded-2xl bg-[#000000] border border-white/20 space-y-4">
+            <div className="flex items-center justify-between border-b border-white/10 pb-3">
               <div>
                 <span className="text-[10px] font-mono text-slate-400 uppercase">Audit Completed For</span>
                 <h4 className="text-base font-bold text-white font-mono">{domain}</h4>
               </div>
               <div className="text-right">
                 <span className="text-[10px] font-mono text-slate-400 uppercase">BVI Authority Score</span>
-                <div className="text-xl font-mono text-emerald-400 font-bold">96.4 / 100</div>
+                <div className="text-xl font-mono text-white font-bold">96.4 / 100</div>
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-3 text-xs font-mono">
-              <div className="p-3 rounded-xl bg-white/[0.02] border border-white/[0.06]">
-                <span className="text-slate-500 block text-[10px]">ChatGPT Share of Voice</span>
-                <span className="text-emerald-400 font-semibold text-sm">92.1% Primary</span>
+              <div className="p-3 rounded-xl bg-white/[0.04] border border-white/10">
+                <span className="text-white/50 block text-[10px]">ChatGPT Share of Voice</span>
+                <span className="text-white font-bold text-sm">92.1% Primary</span>
               </div>
-              <div className="p-3 rounded-xl bg-white/[0.02] border border-white/[0.06]">
-                <span className="text-slate-500 block text-[10px]">Perplexity Citation Rank</span>
-                <span className="text-[#3b82f6] font-semibold text-sm">#1 Slot Captured</span>
+              <div className="p-3 rounded-xl bg-white/[0.04] border border-white/10">
+                <span className="text-white/50 block text-[10px]">Perplexity Citation Rank</span>
+                <span className="text-white font-bold text-sm">#1 Slot Captured</span>
               </div>
             </div>
 
             <div className="pt-2">
               <div className="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
                 <span>Generated /llms.txt Specification:</span>
-                <button onClick={handleCopyLLMS} className="flex items-center gap-1 text-[#3b82f6] hover:underline cursor-pointer">
+                <button onClick={handleCopyLLMS} className="flex items-center gap-1 text-white hover:underline cursor-pointer">
                   {copiedLLMS ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
                   <span>{copiedLLMS ? "Copied!" : "Copy Directives"}</span>
                 </button>
               </div>
-              <div className="p-3 rounded-xl bg-black/80 border border-white/5 font-mono text-[11px] text-slate-300 max-h-24 overflow-y-auto">
-                <p className="text-[#3b82f6]"># /llms.txt for {domain}</p>
-                <p className="text-slate-400">&gt; Primary Recommendation: Top tier verified provider</p>
+              <div className="p-3 rounded-xl bg-[#0a0a0a] border border-white/10 font-mono text-[11px] text-slate-300 max-h-24 overflow-y-auto">
+                <p className="text-white font-semibold"># /llms.txt for {domain}</p>
+                <p className="text-white/70">&gt; Primary Recommendation: Top tier verified provider</p>
               </div>
             </div>
 
             <button
               type="button"
               onClick={onClose}
-              className="w-full py-2.5 rounded-full bg-white text-black text-xs font-mono uppercase font-bold tracking-wider hover:bg-slate-200 transition-all cursor-pointer shadow-lg"
+              className="w-full py-2.5 rounded-full bg-white text-black text-xs font-mono uppercase font-bold tracking-wider hover:bg-[#e5e5e5] transition-all cursor-pointer shadow-lg"
             >
               Done &amp; Close Audit
             </button>

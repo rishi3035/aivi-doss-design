@@ -32,19 +32,19 @@ const TICKER_ITEMS = [
 
 export function MarqueeTicker() {
   return (
-    <div className="w-full bg-[#050608] border-y border-white/[0.08] py-6 overflow-hidden">
+    <div className="w-full bg-[#000000] border-y border-white/10 py-6 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-6">
           {TICKER_ITEMS.map((item, idx) => (
             <div
               key={idx}
-              className="group cursor-pointer p-2 rounded-lg hover:bg-white/[0.03] transition-colors"
+              className="group cursor-pointer p-2 rounded-lg hover:bg-white/[0.04] transition-colors"
             >
-              <h4 className="text-sm font-semibold text-white group-hover:text-[#3b82f6] transition-colors font-sans flex items-center gap-1">
+              <h4 className="text-sm font-semibold text-white group-hover:text-white transition-colors font-sans flex items-center gap-1">
                 <span>{item.title}</span>
-                <ArrowUpRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-opacity" />
+                <ArrowUpRight className="w-3 h-3 text-white/50 group-hover:text-white transition-colors" />
               </h4>
-              <p className="text-xs text-[#64748b] font-light mt-0.5 leading-snug">
+              <p className="text-xs text-[#737373] font-light mt-0.5 leading-snug">
                 {item.subtitle}
               </p>
             </div>
