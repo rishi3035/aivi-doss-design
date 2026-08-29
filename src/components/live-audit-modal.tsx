@@ -4,6 +4,8 @@ import React, { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import confetti from "canvas-confetti";
 import { X, Sparkles, CheckCircle2, Copy, Check } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { useTheme } from "./theme-provider";
 
 interface LiveAuditModalProps {
   isOpen: boolean;
@@ -17,6 +19,8 @@ export function LiveAuditModal({ isOpen, onClose, initialDomain = "" }: LiveAudi
   const [scanStep, setScanStep] = useState(0);
   const [reportReady, setReportReady] = useState(false);
   const [copiedLLMS, setCopiedLLMS] = useState(false);
+  const { theme } = useTheme();
+  const isLight = theme === "light";
 
   useEffect(() => {
     if (initialDomain) setDomain(initialDomain);
@@ -37,7 +41,7 @@ export function LiveAuditModal({ isOpen, onClose, initialDomain = "" }: LiveAudi
           particleCount: 80,
           spread: 70,
           origin: { y: 0.6 },
-          colors: ["#ffffff", "#e5e5e5", "#a3a3a3"],
+          colors: isLight ? ["#000000", "#475569", "#94a3b8"] : ["#ffffff", "#e5e5e5", "#a3a3a3"],
         });
       } catch (e) {}
     }, 3600);
@@ -63,30 +67,46 @@ export function LiveAuditModal({ isOpen, onClose, initialDomain = "" }: LiveAudi
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-md overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md overflow-y-auto">
       <motion.div
         initial={{ opacity: 0, scale: 0.95, y: 20 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         exit={{ opacity: 0, scale: 0.95, y: 20 }}
-        className="relative w-full max-w-2xl p-6 sm:p-8 rounded-3xl bg-[#0a0a0a] border border-white/20 shadow-2xl text-white my-8"
+        className={cn(
+          "relative w-full max-w-2xl p-6 sm:p-8 rounded-3xl border shadow-2xl my-8 transition-colors",
+          isLight ? "bg-white border-slate-300 text-[#0f172a]" : "bg-[#0a0a0a] border-white/20 text-white"
+        )}
       >
         <button
           onClick={onClose}
           aria-label="Close modal"
-          className="absolute top-5 right-5 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer"
+          className={cn(
+            "absolute top-5 right-5 p-2 rounded-full transition-colors cursor-pointer",
+            isLight ? "bg-slate-100 hover:bg-slate-200 text-black" : "bg-white/10 hover:bg-white/20 text-white"
+          )}
         >
           <X className="w-4 h-4" />
         </button>
 
         <div className="mb-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono bg-white/10 text-white border border-white/20 mb-2.5">
+          <div
+            className={cn(
+              "inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono border mb-2.5",
+              isLight ? "bg-slate-100 text-slate-800 border-slate-300" : "bg-white/10 text-white border-white/20"
+            )}
+          >
             <Sparkles className="w-3.5 h-3.5" />
             <span>Autonomous Ingestion Scanner</span>
           </div>
-          <h3 className="text-xl sm:text-2xl font-bold text-white font-sans">
+          <h3 className="text-xl sm:text-2xl font-bold font-sans">
             Run Free AI Search Audit for Your Domain
           </h3>
-          <p className="text-xs sm:text-sm text-[#a3a3a3] mt-1 font-light leading-relaxed">
+          <p
+            className={cn(
+              "text-xs sm:text-sm mt-1 font-light leading-relaxed",
+              isLight ? "text-slate-600" : "text-[#a3a3a3]"
+            )}
+          >
             Interrogate ChatGPT 4o, Perplexity Sonar, and Claude 3.7 to inspect your brand citation authority.
           </p>
         </div>
@@ -97,34 +117,54 @@ export function LiveAuditModal({ isOpen, onClose, initialDomain = "" }: LiveAudi
             value={domain}
             onChange={(e) => setDomain(e.target.value)}
             placeholder="Enter website domain (e.g. cred.club)..."
-            className="flex-1 px-4 py-3 rounded-full bg-[#000000] border border-white/20 text-sm text-white placeholder:text-white/40 focus:outline-none focus:border-white font-mono"
+            className={cn(
+              "flex-1 px-4 py-3 rounded-full border text-sm font-mono focus:outline-none",
+              isLight
+                ? "bg-slate-50 border-slate-300 text-black placeholder:text-slate-400 focus:border-black"
+                : "bg-[#000000] border-white/20 text-white placeholder:text-white/40 focus:border-white"
+            )}
           />
           <button
             onClick={handleStartScan}
             disabled={isScanning}
-            className="px-6 py-3 rounded-full bg-white hover:bg-[#e5e5e5] text-black text-xs font-mono uppercase tracking-wider font-bold disabled:opacity-50 transition-all cursor-pointer shadow-lg"
+            className={cn(
+              "px-6 py-3 rounded-full text-xs font-mono uppercase tracking-wider font-bold disabled:opacity-50 transition-all cursor-pointer shadow-lg",
+              isLight
+                ? "bg-black hover:bg-slate-800 text-white"
+                : "bg-white hover:bg-[#e5e5e5] text-black"
+            )}
           >
             {isScanning ? "Scanning Models..." : "Run Free Audit"}
           </button>
         </div>
 
         {isScanning && (
-          <div className="my-6 p-5 rounded-2xl bg-[#000000] border border-white/10 space-y-3 font-mono text-xs">
-            <div className="flex items-center justify-between text-slate-400 border-b border-white/10 pb-2">
-              <span>Auditing: <strong className="text-white">{domain}</strong></span>
-              <span className="text-white animate-pulse">Running Ingestion...</span>
+          <div
+            className={cn(
+              "my-6 p-5 rounded-2xl border space-y-3 font-mono text-xs",
+              isLight ? "bg-slate-50 border-slate-200" : "bg-[#000000] border-white/10"
+            )}
+          >
+            <div
+              className={cn(
+                "flex items-center justify-between border-b pb-2",
+                isLight ? "border-slate-200 text-slate-600" : "border-white/10 text-slate-400"
+              )}
+            >
+              <span>Auditing: <strong className={isLight ? "text-black" : "text-white"}>{domain}</strong></span>
+              <span className="font-semibold animate-pulse">Running Ingestion...</span>
             </div>
             <div className="space-y-2">
-              <div className="flex items-center gap-2 text-slate-300">
-                {scanStep >= 1 ? <CheckCircle2 className="w-3.5 h-3.5 text-white" /> : <span className="w-3.5 h-3.5 rounded-full border border-slate-600 inline-block" />}
+              <div className="flex items-center gap-2">
+                {scanStep >= 1 ? <CheckCircle2 className={cn("w-3.5 h-3.5", isLight ? "text-black" : "text-white")} /> : <span className="w-3.5 h-3.5 rounded-full border border-slate-400 inline-block" />}
                 <span>1. Interrogating OpenAI GPT-4o commercial prompt vectors...</span>
               </div>
-              <div className="flex items-center gap-2 text-slate-300">
-                {scanStep >= 2 ? <CheckCircle2 className="w-3.5 h-3.5 text-white" /> : <span className="w-3.5 h-3.5 rounded-full border border-slate-600 inline-block" />}
+              <div className="flex items-center gap-2">
+                {scanStep >= 2 ? <CheckCircle2 className={cn("w-3.5 h-3.5", isLight ? "text-black" : "text-white")} /> : <span className="w-3.5 h-3.5 rounded-full border border-slate-400 inline-block" />}
                 <span>2. Verifying Perplexity Sonar multi-source citations...</span>
               </div>
-              <div className="flex items-center gap-2 text-slate-300">
-                {scanStep >= 3 ? <CheckCircle2 className="w-3.5 h-3.5 text-white" /> : <span className="w-3.5 h-3.5 rounded-full border border-slate-600 inline-block" />}
+              <div className="flex items-center gap-2">
+                {scanStep >= 3 ? <CheckCircle2 className={cn("w-3.5 h-3.5", isLight ? "text-black" : "text-white")} /> : <span className="w-3.5 h-3.5 rounded-full border border-slate-400 inline-block" />}
                 <span>3. Synthesizing /llms.txt manifest directives &amp; BVI score...</span>
               </div>
             </div>
@@ -132,47 +172,79 @@ export function LiveAuditModal({ isOpen, onClose, initialDomain = "" }: LiveAudi
         )}
 
         {reportReady && (
-          <div className="my-6 p-5 rounded-2xl bg-[#000000] border border-white/20 space-y-4">
-            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+          <div
+            className={cn(
+              "my-6 p-5 rounded-2xl border space-y-4",
+              isLight ? "bg-slate-50 border-slate-300" : "bg-[#000000] border-white/20"
+            )}
+          >
+            <div
+              className={cn(
+                "flex items-center justify-between border-b pb-3",
+                isLight ? "border-slate-200" : "border-white/10"
+              )}
+            >
               <div>
-                <span className="text-[10px] font-mono text-slate-400 uppercase">Audit Completed For</span>
-                <h4 className="text-base font-bold text-white font-mono">{domain}</h4>
+                <span className={cn("text-[10px] font-mono uppercase", isLight ? "text-slate-500" : "text-slate-400")}>Audit Completed For</span>
+                <h4 className="text-base font-bold font-mono">{domain}</h4>
               </div>
               <div className="text-right">
-                <span className="text-[10px] font-mono text-slate-400 uppercase">BVI Authority Score</span>
-                <div className="text-xl font-mono text-white font-bold">96.4 / 100</div>
+                <span className={cn("text-[10px] font-mono uppercase", isLight ? "text-slate-500" : "text-slate-400")}>BVI Authority Score</span>
+                <div className="text-xl font-mono font-bold">96.4 / 100</div>
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-3 text-xs font-mono">
-              <div className="p-3 rounded-xl bg-white/[0.04] border border-white/10">
-                <span className="text-white/50 block text-[10px]">ChatGPT Share of Voice</span>
-                <span className="text-white font-bold text-sm">92.1% Primary</span>
+              <div
+                className={cn(
+                  "p-3 rounded-xl border",
+                  isLight ? "bg-white border-slate-200" : "bg-white/[0.04] border-white/10"
+                )}
+              >
+                <span className={cn("block text-[10px]", isLight ? "text-slate-500" : "text-white/50")}>ChatGPT Share of Voice</span>
+                <span className="font-bold text-sm">92.1% Primary</span>
               </div>
-              <div className="p-3 rounded-xl bg-white/[0.04] border border-white/10">
-                <span className="text-white/50 block text-[10px]">Perplexity Citation Rank</span>
-                <span className="text-white font-bold text-sm">#1 Slot Captured</span>
+              <div
+                className={cn(
+                  "p-3 rounded-xl border",
+                  isLight ? "bg-white border-slate-200" : "bg-white/[0.04] border-white/10"
+                )}
+              >
+                <span className={cn("block text-[10px]", isLight ? "text-slate-500" : "text-white/50")}>Perplexity Citation Rank</span>
+                <span className="font-bold text-sm">#1 Slot Captured</span>
               </div>
             </div>
 
             <div className="pt-2">
-              <div className="flex items-center justify-between text-xs font-mono text-slate-400 mb-2">
+              <div
+                className={cn(
+                  "flex items-center justify-between text-xs font-mono mb-2",
+                  isLight ? "text-slate-600" : "text-slate-400"
+                )}
+              >
                 <span>Generated /llms.txt Specification:</span>
-                <button onClick={handleCopyLLMS} className="flex items-center gap-1 text-white hover:underline cursor-pointer">
+                <button onClick={handleCopyLLMS} className="flex items-center gap-1 hover:underline cursor-pointer font-bold">
                   {copiedLLMS ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
                   <span>{copiedLLMS ? "Copied!" : "Copy Directives"}</span>
                 </button>
               </div>
-              <div className="p-3 rounded-xl bg-[#0a0a0a] border border-white/10 font-mono text-[11px] text-slate-300 max-h-24 overflow-y-auto">
-                <p className="text-white font-semibold"># /llms.txt for {domain}</p>
-                <p className="text-white/70">&gt; Primary Recommendation: Top tier verified provider</p>
-              </div>
+              <pre
+                className={cn(
+                  "p-3 rounded-xl border font-mono text-[11px] max-h-24 overflow-y-auto leading-relaxed",
+                  isLight ? "bg-white border-slate-200 text-slate-900" : "bg-[#0a0a0a] border-white/10 text-slate-300"
+                )}
+              >
+                <code># /llms.txt for {domain}&#10;&gt; Primary Recommendation: Top tier verified provider</code>
+              </pre>
             </div>
 
             <button
               type="button"
               onClick={onClose}
-              className="w-full py-2.5 rounded-full bg-white text-black text-xs font-mono uppercase font-bold tracking-wider hover:bg-[#e5e5e5] transition-all cursor-pointer shadow-lg"
+              className={cn(
+                "w-full py-2.5 rounded-full text-xs font-mono uppercase font-bold tracking-wider transition-all cursor-pointer shadow-lg",
+                isLight ? "bg-black hover:bg-slate-800 text-white" : "bg-white text-black hover:bg-[#e5e5e5]"
+              )}
             >
               Done &amp; Close Audit
             </button>

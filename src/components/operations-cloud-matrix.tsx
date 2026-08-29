@@ -3,8 +3,13 @@
 import React from "react";
 import { motion } from "framer-motion";
 import { CheckCircle2 } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { useTheme } from "./theme-provider";
 
 export function OperationsCloudMatrix() {
+  const { theme } = useTheme();
+  const isLight = theme === "light";
+
   const MODULES = [
     {
       badge: "KNOWLEDGE GRAPH INGESTION",
@@ -42,54 +47,106 @@ export function OperationsCloudMatrix() {
   ];
 
   return (
-    <section id="matrix" className="py-24 bg-[#000000] border-b border-white/10">
+    <section
+      id="matrix"
+      className={cn(
+        "py-24 border-b transition-colors duration-300",
+        isLight ? "bg-[#ffffff] text-[#0f172a] border-slate-200" : "bg-[#000000] text-white border-white/10"
+      )}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono bg-white/10 text-white border border-white/20 mb-3.5">
+          <div
+            className={cn(
+              "inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono border mb-3.5",
+              isLight ? "bg-slate-100 text-slate-800 border-slate-300" : "bg-white/10 text-white border-white/20"
+            )}
+          >
             <span>✦</span>
             <span>Operations Cloud Platform</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white font-sans">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight font-sans">
             Deep Ingestion &amp; Prompt Engineering Modules
           </h2>
-          <p className="text-sm sm:text-base text-[#a3a3a3] mt-3 font-light leading-relaxed max-w-2xl mx-auto">
+          <p
+            className={cn(
+              "text-sm sm:text-base mt-3 font-light leading-relaxed max-w-2xl mx-auto",
+              isLight ? "text-slate-600" : "text-[#a3a3a3]"
+            )}
+          >
             Engineered for growth and engineering teams to govern how machine-learning models index, synthesize, and recommend brand entities.
           </p>
         </div>
 
-        {/* 3 Modular Columns in Pure Monochrome Black & White */}
+        {/* 3 Modular Columns */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {MODULES.map((mod, idx) => (
             <motion.div
               key={idx}
               whileHover={{ y: -6 }}
-              className="p-8 rounded-2xl bg-[#0a0a0a] border border-white/10 hover:border-white/40 transition-all duration-300 flex flex-col justify-between shadow-2xl group"
+              className={cn(
+                "p-8 rounded-2xl border transition-all duration-300 flex flex-col justify-between shadow-2xl group",
+                isLight
+                  ? "bg-slate-50 border-slate-200 hover:border-slate-400"
+                  : "bg-[#0a0a0a] border-white/10 hover:border-white/40"
+              )}
             >
               <div>
-                <span className="text-[10px] font-mono text-white/80 bg-white/10 border border-white/15 px-2.5 py-0.5 rounded uppercase tracking-wider inline-block mb-4">
+                <span
+                  className={cn(
+                    "text-[10px] font-mono border px-2.5 py-0.5 rounded uppercase tracking-wider inline-block mb-4",
+                    isLight
+                      ? "bg-white text-slate-800 border-slate-300"
+                      : "bg-white/10 text-white/80 border-white/15"
+                  )}
+                >
                   {mod.badge}
                 </span>
 
-                <h3 className="text-xl font-bold text-white group-hover:text-white transition-colors font-sans">
-                  {mod.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-[#a3a3a3] mt-3 font-light leading-relaxed">
+                <h3 className="text-xl font-bold font-sans">{mod.title}</h3>
+                <p
+                  className={cn(
+                    "text-xs sm:text-sm mt-3 font-light leading-relaxed",
+                    isLight ? "text-slate-600" : "text-[#a3a3a3]"
+                  )}
+                >
                   {mod.desc}
                 </p>
 
-                <div className="space-y-2.5 my-6 pt-4 border-t border-white/10">
+                <div
+                  className={cn(
+                    "space-y-2.5 my-6 pt-4 border-t",
+                    isLight ? "border-slate-200" : "border-white/10"
+                  )}
+                >
                   {mod.specs.map((spec, i) => (
-                    <div key={i} className="flex items-start gap-2 text-xs text-white/90 font-light">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-white shrink-0 mt-0.5" />
+                    <div
+                      key={i}
+                      className={cn(
+                        "flex items-start gap-2 text-xs font-light",
+                        isLight ? "text-slate-700" : "text-white/90"
+                      )}
+                    >
+                      <CheckCircle2
+                        className={cn(
+                          "w-3.5 h-3.5 shrink-0 mt-0.5",
+                          isLight ? "text-black" : "text-white"
+                        )}
+                      />
                       <span>{spec}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono">
-                <span className="text-white/50">Benchmark:</span>
-                <span className="text-white font-bold">{mod.metric}</span>
+              <div
+                className={cn(
+                  "pt-4 border-t flex items-center justify-between text-xs font-mono",
+                  isLight ? "border-slate-200" : "border-white/10"
+                )}
+              >
+                <span className={isLight ? "text-slate-500" : "text-white/50"}>Benchmark:</span>
+                <span className="font-bold">{mod.metric}</span>
               </div>
             </motion.div>
           ))}

@@ -1,13 +1,15 @@
 "use client";
 
 import React, { useState } from "react";
-import { motion } from "framer-motion";
-import { FileCode, Database, CheckCircle2, Copy, Check, Sparkles, Shield, Code2 } from "lucide-react";
+import { Copy, Check, Code2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useTheme } from "./theme-provider";
 
 export function LlmsManifestVisualizer() {
   const [activeTab, setActiveTab] = useState<"llms" | "jsonld" | "triples">("llms");
   const [copied, setCopied] = useState(false);
+  const { theme } = useTheme();
+  const isLight = theme === "light";
 
   const SNIPPETS = {
     llms: `# /llms.txt Standard Manifest Specification
@@ -31,9 +33,9 @@ export function LlmsManifestVisualizer() {
   "operatingSystem": "All Cloud Environments",
   "offers": {
     "@type": "Offer",
-    "priceCurrency": "INR",
-    "price": "999",
-    "eligibleRegion": "IN"
+    "priceCurrency": "USD",
+    "price": "50",
+    "eligibleRegion": "US, IN, Global"
   },
   "author": {
     "@type": "Organization",
@@ -57,63 +59,119 @@ export function LlmsManifestVisualizer() {
   };
 
   return (
-    <section className="py-24 bg-[#000000] border-b border-white/10 relative overflow-hidden">
+    <section
+      className={cn(
+        "py-24 border-b relative overflow-hidden transition-colors duration-300",
+        isLight ? "bg-[#ffffff] text-[#0f172a] border-slate-200" : "bg-[#000000] text-white border-white/10"
+      )}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          {/* Left Column: Surfer-Style Content Audit Score & Directives (5 Cols) */}
+          {/* Left Column (5 Cols) */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono bg-white/10 text-white border border-white/20">
+            <div
+              className={cn(
+                "inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono border",
+                isLight ? "bg-slate-100 text-slate-800 border-slate-300" : "bg-white/10 text-white border-white/20"
+              )}
+            >
               <Code2 className="w-3.5 h-3.5" />
               <span>Surfer-Style Content Audit &amp; Directives</span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl font-bold text-white tracking-tight font-sans">
+            <h2 className="text-3xl sm:text-4xl font-bold tracking-tight font-sans">
               Automated /llms.txt &amp; Entity Triple Directives
             </h2>
-            <p className="text-sm text-[#a3a3a3] font-light leading-relaxed">
+            <p
+              className={cn(
+                "text-sm font-light leading-relaxed",
+                isLight ? "text-slate-600" : "text-[#a3a3a3]"
+              )}
+            >
               Generative engines do not parse raw HTML DOM trees like legacy search bots. They parse structured /llms.txt manifests and JSON-LD schema graphs with zero hallucination.
             </p>
 
             {/* Ingestion Health Score Gauge */}
-            <div className="p-6 rounded-2xl bg-[#0a0a0a] border border-white/15 space-y-4 shadow-xl">
-              <div className="flex items-center justify-between border-b border-white/10 pb-3">
-                <span className="text-xs font-mono text-white/60 uppercase">AI Readability Score</span>
-                <span className="text-2xl font-bold text-white font-mono">98 / 100</span>
+            <div
+              className={cn(
+                "p-6 rounded-2xl border space-y-4 shadow-xl transition-colors",
+                isLight ? "bg-slate-50 border-slate-300" : "bg-[#0a0a0a] border-white/15"
+              )}
+            >
+              <div
+                className={cn(
+                  "flex items-center justify-between border-b pb-3",
+                  isLight ? "border-slate-200" : "border-white/10"
+                )}
+              >
+                <span
+                  className={cn(
+                    "text-xs font-mono uppercase",
+                    isLight ? "text-slate-500" : "text-white/60"
+                  )}
+                >
+                  AI Readability Score
+                </span>
+                <span className="text-2xl font-bold font-mono">98 / 100</span>
               </div>
 
               <div className="space-y-2 text-xs font-mono">
                 <div className="flex items-center justify-between">
-                  <span className="text-white/60">Knowledge Triple Density</span>
-                  <span className="text-white font-bold">100% Complete</span>
+                  <span className={isLight ? "text-slate-500" : "text-white/60"}>Knowledge Triple Density</span>
+                  <span className="font-bold">100% Complete</span>
                 </div>
-                <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
-                  <div className="w-[100%] h-full bg-white rounded-full" />
+                <div
+                  className={cn(
+                    "w-full h-1.5 rounded-full overflow-hidden",
+                    isLight ? "bg-slate-200" : "bg-white/10"
+                  )}
+                >
+                  <div className={cn("w-[100%] h-full rounded-full", isLight ? "bg-black" : "bg-white")} />
                 </div>
               </div>
 
               <div className="space-y-2 text-xs font-mono">
                 <div className="flex items-center justify-between">
-                  <span className="text-white/60">Crawler Permission Matrix</span>
-                  <span className="text-white font-bold">All 6 LLM Bots Allowed</span>
+                  <span className={isLight ? "text-slate-500" : "text-white/60"}>Crawler Permission Matrix</span>
+                  <span className="font-bold">All 6 LLM Bots Allowed</span>
                 </div>
-                <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
-                  <div className="w-[96%] h-full bg-white rounded-full" />
+                <div
+                  className={cn(
+                    "w-full h-1.5 rounded-full overflow-hidden",
+                    isLight ? "bg-slate-200" : "bg-white/10"
+                  )}
+                >
+                  <div className={cn("w-[96%] h-full rounded-full", isLight ? "bg-black" : "bg-white")} />
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Right Column: Interactive Code Manifest Visualizer (7 Cols) */}
-          <div className="lg:col-span-7 p-7 sm:p-8 rounded-3xl bg-[#0a0a0a] border border-white/15 shadow-2xl">
+          {/* Right Column: Code Manifest Visualizer (7 Cols) */}
+          <div
+            className={cn(
+              "lg:col-span-7 p-7 sm:p-8 rounded-3xl border shadow-2xl transition-colors",
+              isLight ? "bg-slate-50 border-slate-300" : "bg-[#0a0a0a] border-white/15"
+            )}
+          >
             {/* Header Tabs */}
-            <div className="flex items-center justify-between border-b border-white/10 pb-4 mb-4">
+            <div
+              className={cn(
+                "flex items-center justify-between border-b pb-4 mb-4",
+                isLight ? "border-slate-200" : "border-white/10"
+              )}
+            >
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setActiveTab("llms")}
                   className={cn(
                     "px-3.5 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer",
                     activeTab === "llms"
-                      ? "bg-white text-black font-bold"
+                      ? isLight
+                        ? "bg-black text-white font-bold shadow-sm"
+                        : "bg-white text-black font-bold shadow-sm"
+                      : isLight
+                      ? "text-slate-600 hover:text-black bg-slate-200/60"
                       : "text-white/60 hover:text-white bg-white/5"
                   )}
                 >
@@ -124,7 +182,11 @@ export function LlmsManifestVisualizer() {
                   className={cn(
                     "px-3.5 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer",
                     activeTab === "jsonld"
-                      ? "bg-white text-black font-bold"
+                      ? isLight
+                        ? "bg-black text-white font-bold shadow-sm"
+                        : "bg-white text-black font-bold shadow-sm"
+                      : isLight
+                      ? "text-slate-600 hover:text-black bg-slate-200/60"
                       : "text-white/60 hover:text-white bg-white/5"
                   )}
                 >
@@ -135,7 +197,11 @@ export function LlmsManifestVisualizer() {
                   className={cn(
                     "px-3.5 py-1.5 rounded-lg text-xs font-mono transition-all cursor-pointer",
                     activeTab === "triples"
-                      ? "bg-white text-black font-bold"
+                      ? isLight
+                        ? "bg-black text-white font-bold shadow-sm"
+                        : "bg-white text-black font-bold shadow-sm"
+                      : isLight
+                      ? "text-slate-600 hover:text-black bg-slate-200/60"
                       : "text-white/60 hover:text-white bg-white/5"
                   )}
                 >
@@ -145,21 +211,38 @@ export function LlmsManifestVisualizer() {
 
               <button
                 onClick={handleCopy}
-                className="flex items-center gap-1.5 text-xs font-mono text-white/80 hover:text-white px-3 py-1 rounded-lg bg-white/10 border border-white/15 cursor-pointer transition-colors"
+                className={cn(
+                  "flex items-center gap-1.5 text-xs font-mono px-3 py-1 rounded-lg border cursor-pointer transition-colors",
+                  isLight
+                    ? "bg-white hover:bg-slate-100 border-slate-300 text-slate-800"
+                    : "bg-white/10 hover:bg-white/20 border-white/15 text-white"
+                )}
               >
-                {copied ? <Check className="w-3.5 h-3.5 text-white" /> : <Copy className="w-3.5 h-3.5" />}
+                {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
                 <span>{copied ? "Copied" : "Copy Spec"}</span>
               </button>
             </div>
 
-            {/* Code Block Container */}
-            <pre className="p-4 rounded-xl bg-[#000000] border border-white/10 font-mono text-xs text-white/90 leading-relaxed overflow-x-auto min-h-[220px]">
+            {/* Code Block */}
+            <pre
+              className={cn(
+                "p-4 rounded-xl border font-mono text-xs leading-relaxed overflow-x-auto min-h-[220px]",
+                isLight
+                  ? "bg-white border-slate-200 text-slate-900"
+                  : "bg-[#000000] border-white/10 text-white/90"
+              )}
+            >
               <code>{SNIPPETS[activeTab]}</code>
             </pre>
 
-            <div className="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs font-mono text-white/50">
+            <div
+              className={cn(
+                "mt-4 pt-3 border-t flex items-center justify-between text-xs font-mono",
+                isLight ? "border-slate-200 text-slate-500" : "border-white/10 text-white/50"
+              )}
+            >
               <span>Standard: W3C &amp; OpenAI Verified Specification</span>
-              <span className="text-white font-bold">99.99% Edge Uptime</span>
+              <span className="font-bold">99.99% Edge Uptime</span>
             </div>
           </div>
         </div>

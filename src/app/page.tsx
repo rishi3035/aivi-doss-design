@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import { ThemeProvider } from "@/components/theme-provider";
 import { Navbar } from "@/components/navbar";
 import { HeroSection } from "@/components/hero-section";
 import { MarqueeTicker } from "@/components/marquee-ticker";
@@ -16,7 +17,7 @@ import { FAQSection } from "@/components/faq-section";
 import { Footer } from "@/components/footer";
 import { LiveAuditModal } from "@/components/live-audit-modal";
 
-export default function Home() {
+function MainContent() {
   const [auditModalOpen, setAuditModalOpen] = useState(false);
   const [auditDomain, setAuditDomain] = useState("zerodha.com");
 
@@ -26,8 +27,8 @@ export default function Home() {
   };
 
   return (
-    <main className="min-h-screen bg-[#000000] text-white flex flex-col justify-between selection:bg-white selection:text-black">
-      {/* Top Navbar with H2 Recap Banner */}
+    <main className="min-h-screen flex flex-col justify-between transition-colors duration-300">
+      {/* Top Navbar with H2 Recap Banner, Official Logo & Theme Switcher */}
       <Navbar onOpenAudit={() => handleOpenAudit()} />
 
       {/* DOSS Exact Hero with 3D Isometric Stack & Wireframe Globe */}
@@ -48,7 +49,7 @@ export default function Home() {
       {/* 4. Surfer-Style /llms.txt Manifest & Schema Visualizer */}
       <LlmsManifestVisualizer />
 
-      {/* 5. Multi-Model Crawler Ingestion Stream */}
+      {/* 5. Multi-Model Crawler Ingestion Stream (Exact to screenshot) */}
       <CrawlerEcosystemSection />
 
       {/* 6. Interactive ROI & Citation Capture Value Calculator */}
@@ -57,7 +58,7 @@ export default function Home() {
       {/* 7. Real-World High-Intent Benchmarks */}
       <BenchmarkDossiers />
 
-      {/* 8. Sovereign INR / Global Pricing */}
+      {/* 8. 4-Tier Pricing / Payment Section (Exact to screenshot with icons) */}
       <PricingSection onOpenAudit={() => handleOpenAudit()} />
 
       {/* 9. FAQ Section */}
@@ -73,5 +74,13 @@ export default function Home() {
         initialDomain={auditDomain}
       />
     </main>
+  );
+}
+
+export default function Home() {
+  return (
+    <ThemeProvider>
+      <MainContent />
+    </ThemeProvider>
   );
 }

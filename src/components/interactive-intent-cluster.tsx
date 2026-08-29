@@ -2,8 +2,9 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, Sparkles, Filter, TrendingUp, Layers, CheckCircle2, Bot } from "lucide-react";
+import { Sparkles, Bot } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useTheme } from "./theme-provider";
 
 interface IntentCluster {
   id: string;
@@ -109,22 +110,39 @@ const CLUSTERS: IntentCluster[] = [
 
 export function InteractiveIntentCluster() {
   const [activeCluster, setActiveCluster] = useState<string>("commercial");
+  const { theme } = useTheme();
+  const isLight = theme === "light";
 
   const current = CLUSTERS.find((c) => c.id === activeCluster) || CLUSTERS[0];
 
   return (
-    <section className="py-24 bg-[#000000] border-b border-white/10 relative overflow-hidden">
+    <section
+      className={cn(
+        "py-24 border-b relative overflow-hidden transition-colors duration-300",
+        isLight ? "bg-[#ffffff] text-[#0f172a] border-slate-200" : "bg-[#000000] text-white border-white/10"
+      )}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono bg-white/10 text-white border border-white/20 mb-3.5">
+          <div
+            className={cn(
+              "inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono border mb-3.5",
+              isLight ? "bg-slate-100 text-slate-800 border-slate-300" : "bg-white/10 text-white border-white/20"
+            )}
+          >
             <Sparkles className="w-3.5 h-3.5" />
             <span>Wope-Style Conversational Query Clustering</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white font-sans">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight font-sans">
             Autonomous Prompt Intent Clusters
           </h2>
-          <p className="text-sm sm:text-base text-[#a3a3a3] mt-3 font-light leading-relaxed max-w-2xl mx-auto">
+          <p
+            className={cn(
+              "text-sm sm:text-base mt-3 font-light leading-relaxed max-w-2xl mx-auto",
+              isLight ? "text-slate-600" : "text-[#a3a3a3]"
+            )}
+          >
             Group, track, and dominate thousands of multi-turn conversational searches that traditional keyword tools are completely blind to.
           </p>
         </div>
@@ -140,7 +158,11 @@ export function InteractiveIntentCluster() {
                 className={cn(
                   "px-5 py-2.5 rounded-full text-xs font-mono transition-all flex items-center gap-2 cursor-pointer",
                   isActive
-                    ? "bg-white text-black font-bold shadow-[0_0_20px_rgba(255,255,255,0.2)]"
+                    ? isLight
+                      ? "bg-black text-white font-bold shadow-md"
+                      : "bg-white text-black font-bold shadow-[0_0_20px_rgba(255,255,255,0.2)]"
+                    : isLight
+                    ? "bg-slate-100 text-slate-700 hover:text-black border border-slate-300"
                     : "bg-[#0a0a0a] text-white/70 hover:text-white border border-white/10 hover:border-white/30"
                 )}
               >
@@ -148,7 +170,13 @@ export function InteractiveIntentCluster() {
                 <span
                   className={cn(
                     "text-[10px] px-2 py-0.5 rounded-full font-mono",
-                    isActive ? "bg-black text-white" : "bg-white/10 text-white/80"
+                    isActive
+                      ? isLight
+                        ? "bg-white text-black"
+                        : "bg-black text-white"
+                      : isLight
+                      ? "bg-slate-200 text-slate-800"
+                      : "bg-white/10 text-white/80"
                   )}
                 >
                   {cluster.queryCount} queries
@@ -159,43 +187,82 @@ export function InteractiveIntentCluster() {
         </div>
 
         {/* Active Cluster Interactive Dashboard Card */}
-        <div className="p-8 rounded-3xl bg-[#0a0a0a] border border-white/15 shadow-2xl">
+        <div
+          className={cn(
+            "p-8 rounded-3xl border shadow-2xl transition-colors",
+            isLight ? "bg-slate-50 border-slate-300" : "bg-[#0a0a0a] border-white/15"
+          )}
+        >
           {/* Top Meta Stats Row */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pb-6 mb-6 border-b border-white/10">
-            <div className="p-4 rounded-xl bg-[#000000] border border-white/10">
-              <span className="text-[10px] font-mono text-white/50 uppercase block">
+          <div
+            className={cn(
+              "grid grid-cols-1 sm:grid-cols-3 gap-4 pb-6 mb-6 border-b",
+              isLight ? "border-slate-200" : "border-white/10"
+            )}
+          >
+            <div
+              className={cn(
+                "p-4 rounded-xl border",
+                isLight ? "bg-white border-slate-200" : "bg-[#000000] border-white/10"
+              )}
+            >
+              <span
+                className={cn(
+                  "text-[10px] font-mono uppercase block",
+                  isLight ? "text-slate-500" : "text-white/50"
+                )}
+              >
                 AI Overview Trigger Rate
               </span>
-              <div className="text-2xl font-bold text-white font-mono mt-1">
-                {current.aiTriggerRate}
-              </div>
+              <div className="text-2xl font-bold font-mono mt-1">{current.aiTriggerRate}</div>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#000000] border border-white/10">
-              <span className="text-[10px] font-mono text-white/50 uppercase block">
+            <div
+              className={cn(
+                "p-4 rounded-xl border",
+                isLight ? "bg-white border-slate-200" : "bg-[#000000] border-white/10"
+              )}
+            >
+              <span
+                className={cn(
+                  "text-[10px] font-mono uppercase block",
+                  isLight ? "text-slate-500" : "text-white/50"
+                )}
+              >
                 Multi-Model Consensus Score
               </span>
-              <div className="text-2xl font-bold text-white font-mono mt-1">
-                {current.consensusScore}
-              </div>
+              <div className="text-2xl font-bold font-mono mt-1">{current.consensusScore}</div>
             </div>
 
-            <div className="p-4 rounded-xl bg-[#000000] border border-white/10 flex items-center justify-between">
+            <div
+              className={cn(
+                "p-4 rounded-xl border flex items-center justify-between",
+                isLight ? "bg-white border-slate-200" : "bg-[#000000] border-white/10"
+              )}
+            >
               <div>
-                <span className="text-[10px] font-mono text-white/50 uppercase block">
+                <span
+                  className={cn(
+                    "text-[10px] font-mono uppercase block",
+                    isLight ? "text-slate-500" : "text-white/50"
+                  )}
+                >
                   Category Status
                 </span>
-                <div className="text-2xl font-bold text-white font-mono mt-1">
-                  {current.status}
-                </div>
+                <div className="text-2xl font-bold font-mono mt-1">{current.status}</div>
               </div>
-              <span className="w-3 h-3 rounded-full bg-white animate-pulse" />
+              <span className={cn("w-3 h-3 rounded-full animate-pulse", isLight ? "bg-black" : "bg-white")} />
             </div>
           </div>
 
           {/* Prompts Telemetry Table */}
           <div className="space-y-3">
-            <span className="text-xs font-mono text-white/70 uppercase tracking-wider block mb-2">
+            <span
+              className={cn(
+                "text-xs font-mono uppercase tracking-wider block mb-2",
+                isLight ? "text-slate-600" : "text-white/70"
+              )}
+            >
               Live Prompt Interrogation Telemetry:
             </span>
             <AnimatePresence mode="wait">
@@ -210,26 +277,58 @@ export function InteractiveIntentCluster() {
                 {current.prompts.map((p, idx) => (
                   <div
                     key={idx}
-                    className="p-4 rounded-2xl bg-[#000000] border border-white/10 hover:border-white/30 transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs"
+                    className={cn(
+                      "p-4 rounded-2xl border transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 font-mono text-xs",
+                      isLight
+                        ? "bg-white border-slate-200 hover:border-slate-400"
+                        : "bg-[#000000] border-white/10 hover:border-white/30"
+                    )}
                   >
                     <div className="flex items-start gap-3">
-                      <div className="p-2 rounded-lg bg-white/10 text-white mt-0.5">
+                      <div
+                        className={cn(
+                          "p-2 rounded-lg mt-0.5",
+                          isLight ? "bg-slate-100 text-black" : "bg-white/10 text-white"
+                        )}
+                      >
                         <Bot className="w-4 h-4" />
                       </div>
                       <div>
-                        <p className="text-sm font-sans font-medium text-white">{p.query}</p>
-                        <span className="text-[11px] text-white/50 mt-0.5 block">
-                          Target Engine: <strong className="text-white">{p.targetModel}</strong>
+                        <p className="text-sm font-sans font-medium">{p.query}</p>
+                        <span
+                          className={cn(
+                            "text-[11px] mt-0.5 block",
+                            isLight ? "text-slate-500" : "text-white/50"
+                          )}
+                        >
+                          Target Engine: <strong>{p.targetModel}</strong>
                         </span>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-end border-t sm:border-t-0 border-white/10 pt-2 sm:pt-0">
+                    <div
+                      className={cn(
+                        "flex items-center gap-4 w-full sm:w-auto justify-between sm:justify-end border-t sm:border-t-0 pt-2 sm:pt-0",
+                        isLight ? "border-slate-200" : "border-white/10"
+                      )}
+                    >
                       <div className="text-right">
-                        <span className="text-[10px] text-white/50 uppercase block">Citation Slot</span>
-                        <span className="text-white font-bold">{p.citationSlot}</span>
+                        <span
+                          className={cn(
+                            "text-[10px] uppercase block",
+                            isLight ? "text-slate-500" : "text-white/50"
+                          )}
+                        >
+                          Citation Slot
+                        </span>
+                        <span className="font-bold">{p.citationSlot}</span>
                       </div>
-                      <div className="p-2 rounded-xl bg-white/10 border border-white/20 text-white font-bold">
+                      <div
+                        className={cn(
+                          "p-2 rounded-xl border font-bold",
+                          isLight ? "bg-slate-100 border-slate-300 text-black" : "bg-white/10 border-white/20 text-white"
+                        )}
+                      >
                         {p.somGain} SoM
                       </div>
                     </div>

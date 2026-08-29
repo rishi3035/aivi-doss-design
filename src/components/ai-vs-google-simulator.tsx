@@ -2,8 +2,9 @@
 
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Search, Bot, ArrowRight, ShieldAlert, CheckCircle2, Zap, Sparkles } from "lucide-react";
+import { Search, Bot, ShieldAlert, CheckCircle2, Zap } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useTheme } from "./theme-provider";
 
 interface ComparisonScenario {
   id: string;
@@ -79,22 +80,39 @@ const SCENARIOS: ComparisonScenario[] = [
 
 export function AiVsGoogleSimulator() {
   const [activeScenario, setActiveScenario] = useState<string>("cybersecurity");
+  const { theme } = useTheme();
+  const isLight = theme === "light";
 
   const current = SCENARIOS.find((s) => s.id === activeScenario) || SCENARIOS[0];
 
   return (
-    <section className="py-24 bg-[#000000] border-b border-white/10 relative overflow-hidden">
+    <section
+      className={cn(
+        "py-24 border-b relative overflow-hidden transition-colors duration-300",
+        isLight ? "bg-[#ffffff] text-[#0f172a] border-slate-200" : "bg-[#000000] text-white border-white/10"
+      )}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono bg-white/10 text-white border border-white/20 mb-3.5">
+          <div
+            className={cn(
+              "inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-mono border mb-3.5",
+              isLight ? "bg-slate-100 text-slate-800 border-slate-300" : "bg-white/10 text-white border-white/20"
+            )}
+          >
             <Zap className="w-3.5 h-3.5" />
             <span>Interactive Search Paradigm Comparison</span>
           </div>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white font-sans">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight font-sans">
             Legacy 10 Blue Links vs. Sovereign AI Answers
           </h2>
-          <p className="text-sm sm:text-base text-[#a3a3a3] mt-3 font-light leading-relaxed max-w-2xl mx-auto">
+          <p
+            className={cn(
+              "text-sm sm:text-base mt-3 font-light leading-relaxed max-w-2xl mx-auto",
+              isLight ? "text-slate-600" : "text-[#a3a3a3]"
+            )}
+          >
             Test how conversational AI models synthesize recommendations compared to obsolete keyword search engines.
           </p>
         </div>
@@ -110,7 +128,11 @@ export function AiVsGoogleSimulator() {
                 className={cn(
                   "px-5 py-2.5 rounded-full text-xs font-mono transition-all cursor-pointer",
                   isActive
-                    ? "bg-white text-black font-bold shadow-[0_0_20px_rgba(255,255,255,0.2)]"
+                    ? isLight
+                      ? "bg-black text-white font-bold shadow-md"
+                      : "bg-white text-black font-bold shadow-[0_0_20px_rgba(255,255,255,0.2)]"
+                    : isLight
+                    ? "bg-slate-100 text-slate-700 hover:text-black border border-slate-300"
                     : "bg-[#0a0a0a] text-white/70 hover:text-white border border-white/10 hover:border-white/30"
                 )}
               >
@@ -121,10 +143,15 @@ export function AiVsGoogleSimulator() {
         </div>
 
         {/* Active Query Banner */}
-        <div className="p-4 rounded-2xl bg-[#0a0a0a] border border-white/15 mb-8 flex items-center gap-3 font-mono text-xs text-white">
-          <Search className="w-4 h-4 text-white/50 shrink-0" />
-          <span className="text-white/60">Interrogated Intent:</span>
-          <strong className="text-white font-sans text-sm">&quot;{current.query}&quot;</strong>
+        <div
+          className={cn(
+            "p-4 rounded-2xl border mb-8 flex items-center gap-3 font-mono text-xs",
+            isLight ? "bg-slate-100 border-slate-300 text-slate-900" : "bg-[#0a0a0a] border-white/15 text-white"
+          )}
+        >
+          <Search className="w-4 h-4 text-slate-400 shrink-0" />
+          <span className={isLight ? "text-slate-500" : "text-white/60"}>Interrogated Intent:</span>
+          <strong className="font-sans text-sm">&quot;{current.query}&quot;</strong>
         </div>
 
         {/* Split Comparison Cards */}
@@ -138,40 +165,70 @@ export function AiVsGoogleSimulator() {
             className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch"
           >
             {/* Left: Traditional SERP (5 Cols) */}
-            <div className="lg:col-span-5 p-8 rounded-3xl bg-[#0a0a0a] border border-white/10 flex flex-col justify-between shadow-xl">
+            <div
+              className={cn(
+                "lg:col-span-5 p-8 rounded-3xl border flex flex-col justify-between shadow-xl transition-colors",
+                isLight ? "bg-slate-50 border-slate-300 text-slate-900" : "bg-[#0a0a0a] border-white/10 text-white"
+              )}
+            >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-[10px] font-mono text-white/60 uppercase tracking-wider">
+                  <span
+                    className={cn(
+                      "text-[10px] font-mono uppercase tracking-wider",
+                      isLight ? "text-slate-500" : "text-white/60"
+                    )}
+                  >
                     Traditional Search (Obsolete)
                   </span>
-                  <span className="text-[10px] font-mono text-white/50 bg-white/5 px-2 py-0.5 rounded">
+                  <span
+                    className={cn(
+                      "text-[10px] font-mono px-2 py-0.5 rounded border",
+                      isLight ? "bg-white text-slate-700 border-slate-300" : "bg-white/5 text-white/50 border-white/10"
+                    )}
+                  >
                     Google 10 Blue Links
                   </span>
                 </div>
 
-                <h3 className="text-lg font-bold text-white font-sans mt-2">
-                  {current.googleResult.title}
-                </h3>
-                <p className="text-xs font-mono text-white/40 mt-1">
-                  {current.googleResult.url}
-                </p>
+                <h3 className="text-lg font-bold font-sans mt-2">{current.googleResult.title}</h3>
+                <p className="text-xs font-mono text-slate-400 mt-1">{current.googleResult.url}</p>
 
-                <p className="text-xs text-[#a3a3a3] mt-3 font-light leading-relaxed">
+                <p
+                  className={cn(
+                    "text-xs mt-3 font-light leading-relaxed",
+                    isLight ? "text-slate-600" : "text-[#a3a3a3]"
+                  )}
+                >
                   {current.googleResult.snippet}
                 </p>
               </div>
 
-              <div className="mt-8 pt-4 border-t border-white/10 p-3 rounded-xl bg-white/[0.03] border border-white/10 flex items-center gap-2 text-xs font-mono text-white/70">
-                <ShieldAlert className="w-4 h-4 text-white/80 shrink-0" />
+              <div
+                className={cn(
+                  "mt-8 pt-4 border-t p-3 rounded-xl border flex items-center gap-2 text-xs font-mono",
+                  isLight
+                    ? "bg-white border-slate-200 text-slate-700"
+                    : "bg-white/[0.03] border-white/10 text-white/70"
+                )}
+              >
+                <ShieldAlert className="w-4 h-4 shrink-0" />
                 <span>{current.googleResult.flaw}</span>
               </div>
             </div>
 
             {/* Right: Sovereign AI Answer (7 Cols) */}
-            <div className="lg:col-span-7 p-8 rounded-3xl bg-[#121318] border-2 border-white shadow-[0_0_40px_rgba(255,255,255,0.12)] flex flex-col justify-between">
+            <div
+              className={cn(
+                "lg:col-span-7 p-8 rounded-3xl border-2 flex flex-col justify-between shadow-2xl transition-colors",
+                isLight
+                  ? "bg-slate-900 text-white border-black"
+                  : "bg-[#121318] text-white border-white shadow-[0_0_40px_rgba(255,255,255,0.12)]"
+              )}
+            >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <div className="flex items-center gap-2 text-white font-mono text-xs">
+                  <div className="flex items-center gap-2 font-mono text-xs">
                     <Bot className="w-4 h-4" />
                     <span>GENERATIVE ENGINE OPTIMIZATION (GEO)</span>
                   </div>
@@ -180,7 +237,7 @@ export function AiVsGoogleSimulator() {
                   </span>
                 </div>
 
-                <h3 className="text-xl font-bold text-white font-sans mt-2">
+                <h3 className="text-xl font-bold font-sans mt-2">
                   Direct Entity Synthesis &amp; Primary Citation
                 </h3>
 
